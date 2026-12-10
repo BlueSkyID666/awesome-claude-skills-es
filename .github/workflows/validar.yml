@@ -1,0 +1,39 @@
+name: Validar skills
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Formato y límites
+        run: python3 scripts/validar.py
+
+      - name: Escáner de seguridad (skill-security)
+        run: |
+          git clone -q https://github.com/superagent-ai/skills /tmp/sa
+          git -C /tmp/sa checkout -q 0da315b873ed141025fa601ed6e0ebe0c878d5af
+          SCAN=$(find /tmp/sa -path '*skill-security/scripts/scan.py' | head -1)
+          estado=0
+          for d in skills/*/; do
+            salida=$(cd /tmp && python3 -E -s "$SCAN" "$GITHUB_WORKSPACE/$d" -f json)
+            nivel=$(echo "$salida" | python3 -c 'import json,sys; print(json.load(sys.stdin)["risk"]["severity"])')
+            echo "$d -> $nivel"
+            if [ "$nivel" = "HIGH" ] || [ "$nivel" = "CRITICAL" ]; then
+              echo "$salida" | python3 -c 'import json,sys; [print("   ", f["severity"], f["title"], f["file"], f.get("line","")) for f in json.load(sys.stdin)["findings"][:10]]'
+              estado=1
+            fi
+          done
+          exit $estado

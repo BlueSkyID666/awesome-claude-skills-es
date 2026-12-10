@@ -1,0 +1,17 @@
+name: Proponer una skill
+description: Sugiere una skill para el catálogo (si no quieres hacer el pull request tú)
+labels: ["propuesta"]
+body:
+  - type: input
+    id: enlace
+    attributes:
+      label: Enlace a la skill
+      placeholder: https://github.com/dueno/repo
+    validations:
+      required: true
+  - type: textarea
+    id: que-hace
+    attributes:
+      label: ¿Qué hace y por qué es útil?
+    validations:
+      required: true
