@@ -44,6 +44,7 @@ Para usarla en **claude.ai**: comprime la carpeta de la skill en `.zip` y súbel
 |---|---|---|
 | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | Hacer videos con HTML y renderizarlos a MP4 desde Claude Code: explicativos, subtítulos, motion graphics. | EN |
 | [remotion-dev/skills](https://github.com/remotion-dev/skills) | Buenas prácticas para crear videos con código usando Remotion (React). | EN |
+| [Orkas-AI/Orkas-VideoStudio: video-studio](https://github.com/Orkas-AI/Orkas-VideoStudio/tree/main/packages/skills/video-studio) | Organiza la edición de clips, la composición, los subtítulos y la revisión del MP4 desde un encargo en Claude Code. | EN |
 
 ### Marketing y negocio
 
